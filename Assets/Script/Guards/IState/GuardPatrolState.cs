@@ -52,6 +52,7 @@ public class GuardPatrolState : GuardBaseState, IState
     {
         Guard.StopCoroutine("PatrolPause");
         navMesh.isStopped = true;
+        navMesh.ResetPath();
     }
 
     private void Patrol()

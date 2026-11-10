@@ -4,14 +4,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 
-/// <summary>
-/// Squelette d'infrastructure du GuardController - Séance 07 (FSM IA).
-/// Ce script sert de "Blackboard" (contexte partagé) pour les états de la FSM.
-/// 
-/// CONSIGNES ÉTUDIANT :
-/// 1. Ne modifiez pas les calculs de vision (Dot Product / Raycast), ils sont déjà calibrés.
-/// 2. Complétez les sections annotées [TODO ÉTUDIANT] pour instancier et relier votre FSM.
-/// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
 public class GuardController : MonoBehaviour
 {
@@ -58,20 +50,10 @@ public class GuardController : MonoBehaviour
     private float lastSeenTime = -999f;
     private Vector3 lastKnownPosition;
 
-    // =========================================================================
-    // TODO ÉTUDIANT : Déclarations de la FSM
-    // =========================================================================
-    // 1. Déclarez ici votre instance de StateMachine.
-    // 2. Déclarez les instances privées de vos états concrets :
-    //    - GuardPatrolState
-    //    - GuardAlertState
-    //    - GuardShootingState
-    //    - (Optionnel Powerup) GuardSuspicionState
-    // =========================================================================
     private StateMachine stateMachine;
     private GuardPatrolState patrolState;
     private GuardAlertState alertState;
-    // private GuardShootingState shootingState;
+    private GuardShootingState shootingState;
 
     // Propriété de lecture publique pour l'outillage de débug (GuardDebugger)
     public string CurrentStateName => stateMachine != null && stateMachine.CurrentState != null 
@@ -86,13 +68,7 @@ public class GuardController : MonoBehaviour
         stateMachine = new StateMachine();
         patrolState = new GuardPatrolState(this);
         alertState = new GuardAlertState(this);
-        // =====================================================================
-        // TODO ÉTUDIANT : Initialisation de la FSM
-        // =====================================================================
-        // 1. Instanciez votre StateMachine : stateMachine = new StateMachine();
-        // 2. Instanciez chacun de vos états en leur passant 'this' en paramètre.
-        //    Exemple : patrolState = new GuardPatrolState(this);
-        // =====================================================================
+        shootingState = new GuardShootingState(this);
     }
 
     private void Start()
@@ -122,18 +98,23 @@ public class GuardController : MonoBehaviour
         yield break;
     }
 
+    public IEnumerator Reload()
+    {
+        shootingState.isReloading = true;
+        yield return new WaitForSeconds(fireRate);
+        shootingState.isReloading = false;
+        yield break;
+    }
+
     // =========================================================================
     // API PUBLIQUE POUR LES ÉTATS (MÉTHODES DE CONTEXTE)
     // =========================================================================
 
     #region Méthodes de Transition (Appelées par les IState)
 
-    // TODO ÉTUDIANT : Créez des méthodes explicites pour déclencher les transitions.
-    // Cela évite que les états n'accèdent directement à la variable 'stateMachine'.
-    //
     public void SwitchToPatrol()   => stateMachine.ChangeState(patrolState);
     public void SwitchToAlert()    => stateMachine.ChangeState(alertState);
-    // public void SwitchToShooting() => stateMachine.ChangeState(shootingState);
+    public void SwitchToShooting() => stateMachine.ChangeState(shootingState);
 
     #endregion
 
@@ -252,10 +233,14 @@ public class GuardController : MonoBehaviour
 
     #endregion
 
-    #region Getters de configuration (Utilisés par les états)
+    #region Getters et Setters (Utilisés par les états)
 
     public Transform Target => target;
-    public Vector3 LastKnownPosition => lastKnownPosition;
+    public Vector3 GetLastKnownPosition => lastKnownPosition;
+    public void SetLastKnownPosition(Vector3 position)
+    {
+        lastKnownPosition = position;
+    }
     public float WaypointWaitTime => waypointWaitTime;
     public float FireRate => fireRate;
     public float ViewDistance => viewDistance;

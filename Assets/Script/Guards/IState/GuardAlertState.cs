@@ -24,7 +24,19 @@ public class GuardAlertState : GuardBaseState, IState
         hasForgotten = false;
         Guard.StartCoroutine("GuardMemory");
         navMesh.isStopped = false;
-        navMesh.destination = target.position;
+        
+
+        if (Guard.detection.IsDetected())
+        {
+            navMesh.destination = target.position;
+            Guard.SetLastKnownPosition(target.position);
+        }
+
+        else
+        {
+            navMesh.destination = Guard.GetLastKnownPosition;
+        }
+
     }
 
     public override void Tick()
@@ -38,6 +50,9 @@ public class GuardAlertState : GuardBaseState, IState
             {
                 navMesh.destination = target.position;
             }
+
+            if (Guard.IsTargetInAttackRange())
+                Guard.SwitchToShooting();
         }
 
         else
@@ -50,7 +65,6 @@ public class GuardAlertState : GuardBaseState, IState
     public override void Exit()
     {
         navMesh.isStopped = true;
+        navMesh.ResetPath();
     }
-
-
 }
