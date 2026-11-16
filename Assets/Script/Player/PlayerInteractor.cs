@@ -33,10 +33,10 @@ public class PlayerInteractor : MonoBehaviour
     private void Update()
     {
         if (interactibleInRange != null)
-            Interact();
+            PlayerInteract();
     }
 
-    private void Interact()
+    private void PlayerInteract()
     {
         if (interactAction.IsPressed() && interactibleInRange.CanInteract())
         {

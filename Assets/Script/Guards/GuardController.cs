@@ -187,52 +187,6 @@ public class GuardController : MonoBehaviour
 
     #endregion
 
-    #region Navigation & Patrouille
-
-    /*public Transform GetCurrentWaypoint()
-    {
-        if (patrolWaypoints == null || patrolWaypoints.Length == 0) return null;
-        return patrolWaypoints[currentWaypointIndex];
-    }
-
-    public void AdvanceToNextWaypoint()
-    {
-        if (patrolWaypoints == null || patrolWaypoints.Length == 0) return;
-        currentWaypointIndex = (currentWaypointIndex + 1) % patrolWaypoints.Length;
-    }
-
-    public bool HasReachedCurrentDestination()
-    {
-        if (!agent.pathPending)
-        {
-            if (agent.remainingDistance <= waypointTolerance)
-            {
-                return !agent.hasPath || agent.velocity.sqrMagnitude == 0f;
-            }
-        }
-        return false;
-    }
-
-    public void MoveTo(Vector3 destination)
-    {
-        if (agent.isOnNavMesh)
-        {
-            agent.isStopped = false;
-            agent.SetDestination(destination);
-        }
-    }
-
-    public void StopMoving()
-    {
-        if (agent.isOnNavMesh)
-        {
-            agent.isStopped = true;
-            agent.ResetPath();
-        }
-    }*/
-
-    #endregion
-
     #region Getters et Setters (Utilisés par les états)
 
     public Transform Target => target;
