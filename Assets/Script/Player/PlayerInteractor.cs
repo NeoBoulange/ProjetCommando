@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,6 +19,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         if (col.gameObject.TryGetComponent<IInteractible>(out IInteractible interactible))
         {
+            Debug.Log("Ping " + interactible.ToString());
             interactibleInRange = interactible;
         }
     }
@@ -26,6 +28,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         if (col.gameObject.TryGetComponent<IInteractible>(out IInteractible interactible))
         {
+            Debug.Log("Pong " + interactible.ToString());
             interactibleInRange = null;
         }
     }

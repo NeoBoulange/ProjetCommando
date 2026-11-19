@@ -9,7 +9,7 @@ public class GameObjective : MonoBehaviour
         isObjectiveCompleted = false;
     }
 
-    public void ObjectiveCompleted()
+    public void Complete()
     {
         isObjectiveCompleted = true;
     }

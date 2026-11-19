@@ -31,8 +31,8 @@ public class GuardShootingState : GuardBaseState, IState
         {
             if (!isReloading)
             {
-                Debug.Log("Shoot");
                 Guard.StartCoroutine("Reload");
+                Guard.onShoot?.Invoke();
             }
 
             Guard.SetLastKnownPosition(target.position);

@@ -1,15 +1,18 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Interruptor : MonoBehaviour, IInteractible
 {
+    private bool isActivated;
     private bool canInteract;
     private MeshRenderer meshR;
     [SerializeField] private Material activatedMaterial;
     [SerializeField] private Material deactivatedMaterial;
     [SerializeField] private float interactionCooldown;
-    [SerializeField] private GameObject[] objects;
+    public UnityEvent OnActivation;
+    public UnityEvent OnDeactivation;
 
     public keyNeeded key
     {
@@ -25,6 +28,7 @@ public class Interruptor : MonoBehaviour, IInteractible
     {
         meshR = GetComponent<MeshRenderer>();
         canInteract = true;
+        isActivated = false;
     }
 
     public bool CanInteract()
@@ -36,16 +40,19 @@ public class Interruptor : MonoBehaviour, IInteractible
     {
         canInteract = false;
 
-        foreach (GameObject obj in objects)
+        isActivated = !isActivated;
+
+        if (!isActivated)
         {
-            obj.SetActive(!obj.activeSelf);
+            meshR.material = deactivatedMaterial;
+            OnDeactivation?.Invoke();
         }
 
-        if (!objects[0].activeSelf)
+        else
+        {
             meshR.material = activatedMaterial;
-
-        else 
-            meshR.material = deactivatedMaterial;
+            OnActivation?.Invoke();
+        }
 
         StartCoroutine("Cooldown");
     }
