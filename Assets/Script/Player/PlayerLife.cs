@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerLife : MonoBehaviour
 {
-    [SerializeField] private int lives;
+    public int lives;
     [SerializeField] private GameManager gameManager;
 
     public void LostALife()

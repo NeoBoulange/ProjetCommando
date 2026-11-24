@@ -27,5 +27,10 @@ public class PlayerMovement : MonoBehaviour
     {
         inputVector.Normalize();
         rb.MovePosition(rb.position + inputVector * speed * Time.fixedDeltaTime);
+        
+        if (inputVector != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(inputVector);
+        }
     }
 }

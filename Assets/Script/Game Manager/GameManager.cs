@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
@@ -88,5 +89,10 @@ public class GameManager : MonoBehaviour
     public void HasLost()
     {
         ChangeGameState(GameState.Defeat);
+    }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene(0);
     }
 }
