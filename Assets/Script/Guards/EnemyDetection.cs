@@ -15,6 +15,8 @@ public class EnemyDetection : MonoBehaviour
 
     [SerializeField] private LayerMask mask;
 
+    [SerializeField] private bool displayGizmos;
+
     private void Awake()
     {
         cosHalfFOV = Mathf.Cos(totalFOV * 0.5f * Mathf.Deg2Rad);
@@ -84,29 +86,31 @@ public class EnemyDetection : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (IsDetected())
-            Gizmos.color = Color.red;
-        else 
-            Gizmos.color = Color.green;
+        if (displayGizmos)
+        {
+            if (IsDetected())
+                Gizmos.color = Color.red;
+            else
+                Gizmos.color = Color.green;
 
-        Gizmos.DrawWireSphere(transform.position, range);
+            Gizmos.DrawWireSphere(transform.position, range);
 
-        Quaternion rotation = Quaternion.Euler(0, totalFOV / 2, 0);
-        Quaternion inverseRotation = Quaternion.Inverse(rotation);
+            Quaternion rotation = Quaternion.Euler(0, totalFOV / 2, 0);
+            Quaternion inverseRotation = Quaternion.Inverse(rotation);
 
 
-        Vector3 rotatedDirection = rotation * transform.forward;
-        Vector3 inverseRotatedDirection = inverseRotation * transform.forward;
+            Vector3 rotatedDirection = rotation * transform.forward;
+            Vector3 inverseRotatedDirection = inverseRotation * transform.forward;
 
-        Vector3 targetPosition = transform.position + (rotatedDirection * range);
-        Vector3 inverseTargetPosition = transform.position + (inverseRotatedDirection * range);
+            Vector3 targetPosition = transform.position + (rotatedDirection * range);
+            Vector3 inverseTargetPosition = transform.position + (inverseRotatedDirection * range);
 
-        Gizmos.DrawLine(transform.position, targetPosition);
-        Gizmos.DrawLine(transform.position, inverseTargetPosition);
+            Gizmos.DrawLine(transform.position, targetPosition);
+            Gizmos.DrawLine(transform.position, inverseTargetPosition);
 
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(transform.position, target.transform.position);
-
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(transform.position, target.transform.position);
+        }
     }
 
 }
